@@ -1,5 +1,6 @@
 from flask import Flask, jsonify, request
-from data_handler import load_students,save_students
+from data_handler import load_students, save_students, DATA_FILE
+
 #приложения Flask
 app = Flask(__name__)
 #task 1
@@ -32,6 +33,16 @@ def get_student_by_id(student_id):
 def add_student():
     new_student = request.get_json() # Получаем данные из тела запроса
     students = load_students()
+# Проверка полей
+    required_fields = ['name', 'age', 'group', 'gpa']
+    for field in required_fields:
+        if field not in DATA_FILE:
+            return jsonify({"error": f"Missing field: {field}"}), 400
+# дает ид автоматом
+    if not students:
+        new_id = 1
+    else:
+        new_id = max(s['id'] for s in students) + 1
 
     # Проверка ID
     if any(s['id'] == new_student.get('id') for s in students):
