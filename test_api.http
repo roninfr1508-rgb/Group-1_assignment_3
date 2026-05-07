@@ -1,0 +1,24 @@
+### Это тестовый запрос для task 3
+# Успешный код
+POST http://127.0.0.1:5000/students
+Content-Type: application/json
+
+{
+  "id": 3,
+  "name": "Arman Bolatov",
+  "age": 19,
+  "group": "SE-2503",
+  "gpa": 3.9
+}
+
+### НЕ успешный код
+POST http://127.0.0.1:5000/students
+Content-Type: application/json
+
+{
+  "id": 4,
+  "name": "Ivan Ivanov",
+  "age": 10,
+  "group": "SE-2501",
+  "gpa": 3.0
+}

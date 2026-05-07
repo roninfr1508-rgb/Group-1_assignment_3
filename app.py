@@ -1,5 +1,5 @@
-from flask import Flask, jsonify
-from data_handler import load_students
+from flask import Flask, jsonify, request
+from data_handler import load_students,save_students
 #приложения Flask
 app = Flask(__name__)
 #task 1
@@ -26,6 +26,31 @@ def get_student_by_id(student_id):
         return jsonify(student), 200  # Успех [cite: 51]
 
     return jsonify({"error": f"Student with id {student_id} not found"}), 404
+
+#task 3
+@app.route('/students', methods=['POST'])
+def add_student():
+    new_student = request.get_json() # Получаем данные из тела запроса
+    students = load_students()
+
+    # Проверка ID
+    if any(s['id'] == new_student.get('id') for s in students):
+        return jsonify({"error": "Student with this ID already exists"}), 400
+
+    #проверка возраста должен быть от 15 до 35 лет
+    age = new_student.get('age')
+    if not (isinstance(age, int) and 15 <= age <= 35):
+        return jsonify({"error": "Age must be an integer between 15 and 35"}), 400
+
+    # Проверка GPA (0.0-4.0)
+    gpa = new_student.get('gpa')
+    if not (isinstance(gpa, (int, float)) and 0.0 <= gpa <= 4.0):
+        return jsonify({"error": "GPA must be between 0.0 and 4.0"}), 400
+
+    students.append(new_student)
+    save_students(students)
+
+    return jsonify(new_student), 201
 #Запуск(должен быть в конце)
 if __name__ == '__main__':
     app.run(debug=True, port=5000)

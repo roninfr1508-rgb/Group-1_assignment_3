@@ -10,3 +10,8 @@ def load_students():
             return json.load(f)
         except json.decoder.JSONDecodeError:
             return []
+
+def save_students(students):
+    with open(DATA_FILE, 'w', encoding='utf-8') as f:
+        # indent=4 это пробелы(отступы)
+        json.dump(students, f, indent=4, ensure_ascii=False)
