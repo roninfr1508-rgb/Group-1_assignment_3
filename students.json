@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "name": "Lebron James",
+    "age": 19,
+    "group": "SE-2507",
+    "gpa": 3.0
+  },
+  {"id": 2,
+    "name": "Max Verstappen",
+    "age": 20,
+    "group": "SE-2508",
+    "gpa": 2.9}
+]
